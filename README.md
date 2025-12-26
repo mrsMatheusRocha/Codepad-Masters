@@ -6,9 +6,13 @@
 
 A modern, snappy web app for writing, running, and sharing code snippets — Codepad Masters makes experimentation fast, collaborative, and beautiful.
 
+Focus: Progressive Web App (PWA)
+
+This project is focused on building a Progressive Web App (PWA): installable, offline-capable, and optimized for mobile and low-connectivity environments. It includes a service worker, web app manifest, and best practices for PWA performance and UX.
+
 Preview
-- Live demo: https://your-live-demo-url.example.com (replace with your deployed URL)
-- Screenshot: docs/screenshot.png (add a screenshot at this path)
+- Live demo: [https://your-live-demo-url.example.com (replace with your deployed URL)](https://mrsmatheusrocha.github.io/Codepad-Masters/)
+- Screenshot: imgs/screenshot.png
 
 ---
 
@@ -19,8 +23,14 @@ Preview
 - Run & preview (where applicable) inside the browser
 - Shareable snippet links
 - Save, fork, and collaborate
-- Theme switching (light / dark)
 - Clean, responsive UI for desktop and mobile
+
+PWA-specific features
+- Installable: Add to home screen via web app manifest
+- Offline-first: Service worker caches app shell and snippets for offline use
+- Fast cold loads: optimized caching and asset delivery
+- Background sync / retry for flaky networks (where applicable)
+- Responsive across devices with touch-friendly interactions
 
 ---
 
@@ -58,14 +68,27 @@ npm run dev
 
 Open http://localhost:3000 (or the port printed in the terminal).
 
----
+PWA development notes
+- During local development, you can test service worker and manifest with a local HTTPS server (or use localhost which is treated as secure).
+- Register the service worker in your app (e.g., src/service-worker.js) and ensure it is only enabled in production builds or behind a feature flag while iterating.
 
-## 🐳 Docker (one-liner)
+Example: register service worker (React)
+```js
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then(reg => console.log('SW registered', reg))
+      .catch(err => console.log('SW registration failed', err));
+  });
+}
+```
 
-If you prefer Docker, add a Dockerfile or use docker-compose. Example:
+4. Build for production
 ```bash
-docker build -t codepad-masters .
-docker run -p 3000:3000 codepad-masters
+# Frontend
+cd web
+npm run build
+# Serve the built files from a static server (or host on Vercel/Netlify)
 ```
 
 ---
@@ -110,16 +133,19 @@ A few suggestions:
 - Use CI/CD to build and run tests (GitHub Actions example):
   - lint -> test -> build -> deploy
 
+PWA deployment tips
+- Serve the built assets over HTTPS
+- Ensure the web app manifest and service worker are served from the app root (or the correct scope)
+- Configure caching headers for static assets and use a cache-first strategy for offline assets
+
 ---
 
 ## 🧩 Tech stack
 
-- Frontend: React / Next.js / Vue.js (replace with actual)
-- Backend: Node.js / Express / Fastify (replace with actual)
-- DB: PostgreSQL / MongoDB / SQLite (replace with actual)
-- Optional: Docker, Redis
-
-(Replace the above with the actual stack used in this repo)
+PWA tooling
+- Service worker (Workbox or custom)
+- Web App Manifest
+- Lighthouse for audits and performance checks
 
 ---
 
@@ -134,6 +160,8 @@ Contributions welcome! Please:
 5. Open a Pull Request
 
 Please follow the code style and add tests for new features.
+
+If you add or change PWA behavior (service workers, caching), include clear tests or manual QA steps and update the README with how to test offline behavior.
 
 ---
 
