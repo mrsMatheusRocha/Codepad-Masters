@@ -1,0 +1,42 @@
+{
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "name": "CodepadMaster, the best notepad for your device",
+  "short_name": "CodepadMasters",
+  "display": "standalone",
+  "theme_color": "#ffc252",
+  "description": "The best notepad app for taking notes while doing Frontend Courses.",
+  "screenshots": [
+    {
+      "src": "imgs/screenshot.png",
+      "sizes": "",
+      "type": "image/png",
+      "form_factor": "wide"
+    },
+    {
+      "src": "imgs/screenshot.png",
+      "sizes": "",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ],
+  "icons": [
+    {
+      "src": "icons/maskable_icon_x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}
