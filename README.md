@@ -11,9 +11,8 @@ Focus: Progressive Web App (PWA)
 This project is focused on building a Progressive Web App (PWA): installable, offline-capable, and optimized for mobile and low-connectivity environments. It includes a service worker, web app manifest, and best practices for PWA performance and UX.
 
 Preview
-- Live demo: [https://your-live-demo-url.example.com (replace with your deployed URL)](https://mrsmatheusrocha.github.io/Codepad-Masters/)
-- Screenshot: imgs/screenshot.png
-
+- Live demo: [Codepad Masters](https://mrsmatheusrocha.github.io/Codepad-Masters/)
+- 
 ---
 
 ## ✨ Features
