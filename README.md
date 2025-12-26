@@ -12,7 +12,7 @@ This project is focused on building a Progressive Web App (PWA): installable, of
 
 Preview
 - Live demo: [Codepad Masters](https://mrsmatheusrocha.github.io/Codepad-Masters/)
-- 
+  
 ---
 
 ## ✨ Features
